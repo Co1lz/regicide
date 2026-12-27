@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>REGICIDE — Dark-Renaissance Action-RPG &amp; Political Sandbox</title>
+  <meta name="description" content="Official AAA concept showcase and playable Dark-Renaissance Inquisitor vertical slice for REGICIDE. Cross rapiers and flintlocks, forge blood-sealed letters to spark noble wars, and engineer the succession." />
+  <meta name="theme-color" content="#070506" />
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="REGICIDE — The Emperor Is Dead. Engineer The War For His Crown." />
+  <meta property="og:description" content="Dishonored meets The Witcher in a gunpowder-and-steel Renaissance empire. Explore the AAA showcase and play the live Rapier & Conspiracy vertical slice." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== STICKY INQUISITORIAL NAVBAR ==================== -->
+  <header class="site-nav" role="banner">
+    <div class="nav-inner">
+      <a href="#chronicle" class="brand-lockup" aria-label="REGICIDE Home">
+        <img src="icon.svg" alt="" class="brand-icon" />
+        <span class="brand-wordmark">REGICIDE</span>
+      </a>
+
+      <div class="crisis-pill">
+        <span class="wax-dot"></span>
+        <span id="navCrisisStatus">ANNO 1584 // THRONE VACANT — 7 HOUSES MOBILIZED</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#chronicle">Chronicle</a>
+        <a href="#conspiracy">Conspiracy Engine</a>
+        <a href="#districts">Districts</a>
+        <a href="#dioramas">Dioramas</a>
+        <a href="#editions">Editions</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="globalMuteBtn" class="btn-subtle" aria-label="Toggle Audio">SFX: ON</button>
+        <button type="button" id="navPlayBtn" class="btn-imperial" style="padding: 0.56rem 1.12rem; font-size: 0.82rem;">Play Vertical Slice</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="chronicle" class="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow crimson">
+            <span class="wax-dot"></span>
+            AAA Open-World Dark-Renaissance Action-RPG
+          </span>
+          <h1 class="hero-title">REGICIDE</h1>
+          <p class="hero-tagline">“The Emperor is dead. Engineer the war for his crown.”</p>
+          <p class="hero-desc">
+            After the Immortal Emperor is assassinated without an heir, the cathedral-capital of Valengrad fractures among ruthless noble houses, zealot synods, and pike-and-shot mercenaries. As an exiled Royal Inquisitor, cross rapiers and black-powder flintlocks—or forge a single blood-sealed letter so your enemies slaughter each other for you.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="heroPlayBtn" class="btn-imperial">
+              <span>▶ Play Inquisitor Vertical Slice</span>
+            </button>
+            <button type="button" id="heroBriefingBtn" class="btn-gilded">
+              <span>◉ Watch Crimson Vespers Chronicle</span>
+            </button>
+          </div>
+
+          <div class="platform-strip">
+            <span class="platform-tag">PC // STEAM</span>
+            <span class="platform-tag">PLAYSTATION 5</span>
+            <span class="platform-tag">XBOX SERIES X|S</span>
+            <span class="platform-tag live">● BROWSER SLICE LIVE</span>
+          </div>
+        </div>
+
+        <!-- Right Imperial Succession Ledger -->
+        <aside class="ledger-card" aria-label="Imperial Succession Balance">
+          <div class="ledger-header">
+            <span>INQUISITORIAL LEDGER // VALENGRAD</span>
+            <span>INTERREGNUM DAY XIV</span>
+          </div>
+
+          <div class="ledger-grid">
+            <div class="ledger-cell">
+              <div class="ledger-label">House Valerius</div>
+              <div class="ledger-val gold" id="powerValerius">38% CROWN CLAIM</div>
+            </div>
+            <div class="ledger-cell">
+              <div class="ledger-label">The Iron Synod</div>
+              <div class="ledger-val crimson" id="powerSynod">34% ZEALOT HOLD</div>
+            </div>
+            <div class="ledger-cell">
+              <div class="ledger-label">Bank of Morosini</div>
+              <div class="ledger-val" id="powerMorosini">28% DEBT LEVERAGE</div>
+            </div>
+            <div class="ledger-cell">
+              <div class="ledger-label">Inquisitor Treasury</div>
+              <div class="ledger-val verdigris" id="siteCareerDucats">⚜ 0</div>
+            </div>
+          </div>
+
+          <div class="ledger-footer">
+            <span>3 Besieged Districts Open</span>
+            <a href="#districts" style="color: var(--gold-bright); font-family: var(--font-mono); font-size: 0.77rem;">SELECT CONTRACT →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PILLARS & SYSTEMIC CONSPIRACY LAB ==================== -->
+    <section id="conspiracy" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Core Gameplay Pillars</span>
+          <h2 class="section-title">Steel, Gunsmoke &amp; Forged Seals</h2>
+          <p class="section-lead">
+            Why storm a fortress of two hundred halberdiers alone when a planted stiletto makes a rival duke march half his army away?
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">I // PIKE, RAPIER &amp; BLACK POWDER</div>
+            <h3>Lethal Posture Fencing</h3>
+            <p>
+              Parry lunging steel at the last heartbeat to shatter an opponent’s posture for an instant riposte execution—then fire an off-hand flintlock pistol whose thick gunsmoke blinds enemy arquebusiers.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">II // SYSTEMIC CONSPIRACY ENGINE</div>
+            <h3>Weaponize Noble Grudges</h3>
+            <p>
+              Every commander tracks bloodlines, debts, and vendettas. Forge decrees or plant rival house daggers mid-mission to ignite civil war between patrolling guard factions right inside a palace.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">III // LIVING URBAN SCARS</div>
+            <h3>Reactive Besieged Districts</h3>
+            <p>
+              Neighborhoods burned by black-powder sieges physically transform under whoever seizes power—replacing merchant canals with Synod pyres, gallows, or mercenary toll-gates.
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Systemic Conspiracy Graph Sandbox -->
+        <div class="conspiracy-lab">
+          <div class="lab-header">
+            <div>
+              <h3>Interactive Systemic Conspiracy Graph</h3>
+              <p style="color: var(--text-parchment); font-size: 0.9rem;">
+                Click any noble node or execute an Inquisitorial Scheme below to fracture alliances and drain citadel garrisons before you deploy.
+              </p>
+            </div>
+            <div class="lab-chips">
+              <span class="lab-chip">FEUDS: <strong id="warsActiveVal" style="color: var(--crimson-bright);">1 ACTIVE</strong></span>
+              <span class="lab-chip">CITADEL GARRISON: <strong id="garrisonVal" style="color: var(--gold-bright);">100% FORTIFIED</strong></span>
+            </div>
+          </div>
+
+          <div class="conspiracy-stage">
+            <div class="conspiracy-canvas-wrap">
+              <canvas id="conspiracyCanvas"></canvas>
+            </div>
+
+            <div class="chronicle-feed">
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold-bright); letter-spacing: 0.12em; margin-bottom: 0.65rem;">
+                  REACTIVE AI CHRONICLE
+                </div>
+                <div class="chronicle-entries" id="conspiracyLog">
+                  <div class="chronicle-entry">
+                    Fragile truce holds between House Valerius and the Iron Synod while Morosini bankers fund both treasuries.
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" id="labDeployBtn" class="btn-imperial" style="width: 100%; padding: 0.75rem 1rem; font-size: 0.84rem;">
+                Deploy With Current Political Web →
+              </button>
+            </div>
+          </div>
+
+          <div class="scheme-toolbar">
+            <div class="scheme-btns">
+              <button type="button" id="schemeForgeBtn" class="btn-gilded" style="padding: 0.55rem 1rem; font-size: 0.8rem;">
+                📜 Forge Treasonous Letter
+              </button>
+              <button type="button" id="schemeDaggerBtn" class="btn-gilded" style="padding: 0.55rem 1rem; font-size: 0.8rem;">
+                🗡 Plant Rival Stiletto
+              </button>
+              <button type="button" id="schemeBribeBtn" class="btn-gilded" style="padding: 0.55rem 1rem; font-size: 0.8rem;">
+                💰 Bribe Pike Captains
+              </button>
+            </div>
+            <button type="button" id="schemeResetBtn" class="btn-subtle">↻ Restore Fragile Truce</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BESIEGED DISTRICTS DOSSIER ==================== -->
+    <section id="districts" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow crimson">Inquisitorial Writ // Direct Infiltration</span>
+          <h2 class="section-title">Choose Your Target District</h2>
+          <p class="section-lead">
+            Study patrol factions, false-flag ledger desks, and black-powder stores—then infiltrate that district in the playable vertical slice.
+          </p>
+        </div>
+
+        <div class="dossier-grid">
+          <div class="district-tabs" role="tablist" aria-label="Valengrad Districts">
+            <button type="button" class="district-tab active" data-district="0" role="tab" aria-selected="true">
+              <div class="district-tab-meta">
+                <span>WRIT I // STANDARD</span>
+                <span>⚜ 3,500 BOUNTY</span>
+              </div>
+              <h4>Palazzo Morosini</h4>
+              <p>Gilded canal courtyard shared by Valerius Envoys and Morosini Guards. One forged ledger turns it into a bloodbath.</p>
+            </button>
+
+            <button type="button" class="district-tab" data-district="1" role="tab" aria-selected="false">
+              <div class="district-tab-meta">
+                <span>WRIT II // HARD</span>
+                <span>⚜ 7,200 BOUNTY</span>
+              </div>
+              <h4>Cathedral of St. Solomon</h4>
+              <p>Rain-lashed cloisters patrolled by Iron Synod Zealots and hired Arquebusiers guarding Grand Censor Malakor.</p>
+            </button>
+
+            <button type="button" class="district-tab" data-district="2" role="tab" aria-selected="false">
+              <div class="district-tab-meta">
+                <span>WRIT III // EXTREME</span>
+                <span>⚜ 12,500 BOUNTY</span>
+              </div>
+              <h4>The Imperial Arsenal</h4>
+              <p>Packed with volatile black-powder kegs and rival claimants’ elite halberdiers around Regent-Marshal Varga.</p>
+            </button>
+          </div>
+
+          <div class="district-viewer">
+            <div class="district-map-box">
+              <canvas id="districtMapCanvas"></canvas>
+            </div>
+
+            <div>
+              <h3 id="districtTitle" style="font-family: var(--font-serif-display); font-size: 1.65rem;">PALAZZO MOROSINI // THE GILDED CANAL</h3>
+              <p id="districtLore" style="color: var(--text-parchment); font-size: 0.96rem; margin-top: 0.3rem;">
+                Treasurer-General Bellini hoards the late Emperor’s war bonds behind locked courtyard gates. Infiltrate the diplomatic wing, forge a false assassination decree at the Envoy Desk to make House Valerius and Morosini slaughter each other, eliminate Bellini, and escape by canal gondola.
+              </p>
+            </div>
+
+            <div class="district-specs">
+              <div class="spec-tile">
+                <span>HIGH TARGET</span>
+                <strong id="districtTarget" style="color: var(--crimson-bright);">TREASURER BELLINI</strong>
+              </div>
+              <div class="spec-tile">
+                <span>WRIT BOUNTY</span>
+                <strong id="districtBounty" style="color: var(--gold-bright);">⚜ 3,500 DUCATS</strong>
+              </div>
+              <div class="spec-tile">
+                <span>RIVAL GARRISONS</span>
+                <strong id="districtFactions">VALERIUS vs MOROSINI</strong>
+              </div>
+              <div class="spec-tile">
+                <span>URBAN SCAR RISK</span>
+                <strong id="districtScars">CANAL LOCKDOWN</strong>
+              </div>
+            </div>
+
+            <div class="district-footer">
+              <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted);">
+                DESKTOP KEYBOARD + MOUSE &amp; MOBILE TOUCH CONTROLS
+              </span>
+              <button type="button" id="deployDistrictBtn" class="btn-imperial">
+                Infiltrate Palazzo Morosini →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHIAROSCURO ENGINE DIORAMAS ==================== -->
+    <section id="dioramas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Real-Time Chiaroscuro Engine Scenes</span>
+          <h2 class="section-title">Portraits Of A Fractured Empire</h2>
+          <p class="section-lead">
+            Live real-time procedural vignettes rendered in REGICIDE’s Caravaggio-inspired lighting palette. Click any portrait to inspect full-screen.
+          </p>
+        </div>
+
+        <div class="dioramas-grid">
+          <article class="diorama-card" data-diorama="0" tabindex="0" role="button" aria-label="Expand Duel on the Ponte Vecchio scene">
+            <div class="diorama-frame">
+              <canvas id="diorama0"></canvas>
+              <span class="diorama-tag">SCENE I // RAPIER &amp; FLINTLOCK</span>
+            </div>
+            <div class="diorama-body">
+              <h3>Duel on the Canal Bridge</h3>
+              <p>Toledo steel sparks against a halberd shaft in pouring rain milliseconds before an off-hand flintlock pistol belches blinding gunsmoke.</p>
+            </div>
+          </article>
+
+          <article class="diorama-card" data-diorama="1" tabindex="0" role="button" aria-label="Expand The Forged Blood-Wax Decree scene">
+            <div class="diorama-frame">
+              <canvas id="diorama1"></canvas>
+              <span class="diorama-tag">SCENE II // FALSE-FLAG INTRIGUE</span>
+            </div>
+            <div class="diorama-body">
+              <h3>The Forged Blood-Wax Decree</h3>
+              <p>A counterfeit Valerius signet pressed into hot crimson wax while rival belltowers burn across the night skyline.</p>
+            </div>
+          </article>
+
+          <article class="diorama-card" data-diorama="2" tabindex="0" role="button" aria-label="Expand Siege of St. Solomon scene">
+            <div class="diorama-frame">
+              <canvas id="diorama2"></canvas>
+              <span class="diorama-tag">SCENE III // LIVING URBAN SCARS</span>
+            </div>
+            <div class="diorama-body">
+              <h3>Siege of St. Solomon</h3>
+              <p>Pike formations and black-powder bombards shatter cathedral rose windows during a civil war engineered from the shadows.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDITIONS SHOWCASE ==================== -->
+    <section id="editions" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow crimson">AAA Concept Editions</span>
+          <h2 class="section-title">Claim Your Writ Of Inquisition</h2>
+          <p class="section-lead">
+            Explore the flagship collector tiers for REGICIDE—or draw steel right now in the playable browser vertical slice.
+          </p>
+        </div>
+
+        <div class="editions-grid">
+          <article class="edition-card">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold-core);">EDITION I</div>
+              <h3 class="edition-name">Standard Edition</h3>
+              <div class="edition-price">$69.99</div>
+              <ul class="edition-perks">
+                <li>Full Open-World Campaign across 9 Valengrad Districts</li>
+                <li>Dynamic Succession Sandbox (12+ Possible Emperors)</li>
+                <li>"Exiled Crownsguard" Cloak &amp; Gilded Rapier Hilt</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-gilded wishlist-btn" data-edition="Standard Edition">
+              Wishlist Concept
+            </button>
+          </article>
+
+          <article class="edition-card featured">
+            <span class="edition-seal">ROYAL SEAL</span>
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold-bright);">EDITION II</div>
+              <h3 class="edition-name">Inquisitor Deluxe</h3>
+              <div class="edition-price">$89.99</div>
+              <ul class="edition-perks">
+                <li>Everything in Standard Edition</li>
+                <li>2 Story Expansions: <em>"The Venetian Debt"</em> &amp; <em>"Heretic’s Pyre"</em></li>
+                <li>Masterwork Double-Barrel Wheellock Pistol &amp; Raven Attire</li>
+                <li>Digital Illuminated Chronicle &amp; Orchestral Cello Score</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-imperial wishlist-btn" data-edition="Inquisitor Deluxe Edition">
+              Reserve Deluxe Concept
+            </button>
+          </article>
+
+          <article class="edition-card">
+            <div>
+              <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold-core);">EDITION III</div>
+              <h3 class="edition-name">Wax &amp; Steel Chest</h3>
+              <div class="edition-price">$219.99</div>
+              <ul class="edition-perks">
+                <li>Everything in Inquisitor Deluxe Edition</li>
+                <li>Heavy Brass Imperial Signet Ring &amp; Crimson Sealing-Wax Kit</li>
+                <li>Cloth Map of Valengrad’s Seven Noble Fiefs</li>
+                <li>10-inch Cast-Resin Exiled Inquisitor Duelist Figurine</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-gilded wishlist-btn" data-edition="Wax & Steel Collector's Chest">
+              Reserve Collector Concept
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--gold-bright); font-family: var(--font-serif-display); letter-spacing: 0.16em;">REGICIDE // IMPERIAL INQUISITION</strong>
+        <p>Original AAA Game Concept Showcase &amp; Playable Dark-Renaissance Browser Vertical Slice.</p>
+      </div>
+      <div style="display: flex; gap: 0.85rem; align-items: center;">
+        <a href="#chronicle" class="btn-subtle">↑ Top</a>
+        <button type="button" id="footerPlayBtn" class="btn-imperial" style="padding: 0.55rem 1.1rem; font-size: 0.82rem;">Play Vertical Slice</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CRIMSON VESPERS CHRONICLE MODAL ==================== -->
+  <div id="briefingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Crimson Vespers Chronicle">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <span>IN-ENGINE CHRONICLE // THE NIGHT OF CRIMSON VESPERS (ANNO 1584)</span>
+        <button type="button" id="closeBriefingBtn" class="btn-subtle" style="padding: 0.24rem 0.65rem;">✕ CLOSE</button>
+      </div>
+      <div class="cinema-stage">
+        <canvas id="briefingCanvas"></canvas>
+        <div class="subtitle-bar" id="briefingSubtitle">Unsealing Inquisitorial parchment...</div>
+      </div>
+      <div class="modal-footer">
+        <span id="briefingTimecode" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted);">00:00 / 00:24</span>
+        <div style="display: flex; gap: 0.65rem;">
+          <button type="button" id="replayBriefingBtn" class="btn-subtle">↻ Replay</button>
+          <button type="button" id="briefingLaunchBtn" class="btn-imperial" style="padding: 0.55rem 1.15rem; font-size: 0.82rem;">▶ Infiltrate Valengrad</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DIORAMA LIGHTBOX MODAL ==================== -->
+  <div id="lightboxModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="Diorama Portrait Viewer">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <span id="lightboxTitle">SCENE I</span>
+        <button type="button" id="closeLightboxBtn" class="btn-subtle" style="padding: 0.24rem 0.65rem;">✕ CLOSE</button>
+      </div>
+      <div class="cinema-stage">
+        <canvas id="lightboxCanvas"></canvas>
+      </div>
+      <div class="modal-footer">
+        <p id="lightboxDesc" style="color: var(--text-parchment); font-size: 0.94rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBanner" class="site-toast" hidden role="status" aria-live="polite"></div>
+
+  <!-- ==================== FULL-SCREEN PLAYABLE VERTICAL SLICE ==================== -->
+  <div id="gameOverlay" class="game-overlay" hidden role="application" aria-label="REGICIDE Playable Inquisitor Vertical Slice">
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="inquisitor-hud">
+      <div class="hud-top-bar">
+        <div class="hud-box hud-left-vitals">
+          <div class="hud-district-tag" id="hudDistrictName">PALAZZO MOROSINI</div>
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.71rem; margin-bottom:3px;">
+            <span>INQUISITOR VITALITY</span>
+            <strong id="hudHpText">100%</strong>
+          </div>
+          <div class="hp-track">
+            <div class="hp-fill" id="hudHpBar"></div>
+          </div>
+          <div class="arsenal-row">
+            <span class="gear-pill ready" id="hudPostureStatus">PARRY: READY</span>
+            <span class="gear-pill ready" id="hudFlintlockStatus">FLINTLOCK: LOADED</span>
+          </div>
+        </div>
+
+        <div class="hud-box hud-center-intrigue">
+          <div class="war-state-title" id="hudWarState">GARRISON: UNEASY TRUCE</div>
+          <div class="target-sub" id="hudTargetState">FORGE EVIDENCE AT SEAL DESK TO SPARK CIVIL WAR</div>
+        </div>
+
+        <div class="hud-box hud-right-ledger">
+          <div class="hud-btn-row">
+            <button type="button" id="gameMuteBtn" class="hud-mini-btn">SFX: ON</button>
+            <button type="button" id="gameRestartBtn" class="hud-mini-btn">↻ RETRY</button>
+            <button type="button" id="gameExitBtn" class="hud-mini-btn">✕ EXIT</button>
+          </div>
+          <div class="ledger-readout">
+            <div class="ducats-count" id="hudDucatsVal">⚜ 0</div>
+            <div id="hudChestsVal" style="color: var(--text-muted);">COFFERS: 0 / 2</div>
+            <div id="hudObjective" style="color: var(--gold-bright);">OBJ: ELIMINATE HIGH TARGET</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-area">
+        <div id="hudToast" class="hud-event-banner" hidden>⚔ FACTION CIVIL WAR IGNITED!</div>
+        <div id="hudPrompt" class="hud-prompt" hidden>[F] FORGE FALSE-FLAG DECREE TO IGNITE FACTION WAR</div>
+
+        <div class="controls-help-bar">
+          <strong>WASD</strong> Move &nbsp;•&nbsp;
+          <strong>LMB</strong> Rapier Lunge &nbsp;•&nbsp;
+          <strong>RMB / Q</strong> Timed Parry (3× Riposte!) &nbsp;•&nbsp;
+          <strong>E</strong> Flintlock Pistol (Smoke + Kegs) &nbsp;•&nbsp;
+          <strong>SPACE</strong> Dodge &nbsp;•&nbsp;
+          <strong>F</strong> Forge Conspiracy / Escape Gondola
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div class="touch-controls" id="touchControls">
+          <div class="touch-stick-zone" id="touchMoveZone">
+            <div class="touch-stick-knob" id="touchMoveKnob"></div>
+          </div>
+          <div class="touch-action-cluster">
+            <button type="button" class="touch-btn strike" id="touchStrikeBtn">RAPIER</button>
+            <button type="button" class="touch-btn" id="touchParryBtn">PARRY</button>
+            <button type="button" class="touch-btn" id="touchPistolBtn">FLINTLOCK</button>
+            <button type="button" class="touch-btn" id="touchConspireBtn">USE / FORGE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Complete / Failed Debrief -->
+    <div id="gameDebrief" class="debrief-modal" hidden>
+      <div class="debrief-card">
+        <span class="eyebrow crimson" id="debriefBadge">WRIT FULFILLED</span>
+        <h2 id="debriefTitle">TARGET ELIMINATED</h2>
+        <p id="debriefSummary" style="color: var(--text-parchment); font-size: 0.96rem;"></p>
+
+        <div class="debrief-stats">
+          <div class="debrief-stat">
+            <span>DUCATS CLAIMED</span>
+            <strong id="debriefDucats" style="color: var(--gold-bright);">⚜ 0</strong>
+          </div>
+          <div class="debrief-stat">
+            <span>RIPOSTE PARRIES</span>
+            <strong id="debriefParries" style="color: var(--verdigris);">0</strong>
+          </div>
+          <div class="debrief-stat">
+            <span>FACTION WAR CASUALTIES</span>
+            <strong id="debriefFactionKills" style="color: var(--crimson-bright);">0</strong>
+          </div>
+          <div class="debrief-stat">
+            <span>COFFERS LOOTED</span>
+            <strong id="debriefCoffers">0 / 2</strong>
+          </div>
+        </div>
+
+        <div class="debrief-actions">
+          <button type="button" id="debriefNextBtn" class="btn-imperial">Next Writ →</button>
+          <button type="button" id="debriefRetryBtn" class="btn-gilded">↻ Replay Writ</button>
+          <button type="button" id="debriefExitBtn" class="btn-subtle">Return to Chronicle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="site.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

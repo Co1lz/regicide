@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1d1316"/>
+      <stop offset="100%" stop-color="#080607"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7da94"/>
+      <stop offset="50%" stop-color="#d4a656"/>
+      <stop offset="100%" stop-color="#8c6527"/>
+    </linearGradient>
+    <linearGradient id="crimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ea334c"/>
+      <stop offset="100%" stop-color="#8a1122"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)" stroke="#3c2b1e" stroke-width="2"/>
+  <!-- Wax Seal Circle -->
+  <circle cx="64" cy="68" r="38" fill="url(#crimson)" opacity="0.24"/>
+  <circle cx="64" cy="68" r="38" stroke="url(#crimson)" stroke-width="2.5" stroke-dasharray="10 5"/>
+  <!-- Fractured Imperial Crown -->
+  <path d="M28 84 L34 52 L50 66 L61 44 L63 72 L28 84 Z" fill="url(#gold)"/>
+  <path d="M100 84 L94 52 L78 66 L69 47 L67 74 L100 84 Z" fill="url(#gold)"/>
+  <rect x="28" y="86" width="72" height="8" rx="2" fill="url(#gold)"/>
+  <!-- Impaling Inquisitor Rapier -->
+  <path d="M64 14 L64 114" stroke="#eef2f6" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M46 32 C 56 38, 72 38, 82 32" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="14" r="4.5" fill="url(#gold)"/>
+</svg>
