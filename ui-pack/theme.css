@@ -1,0 +1,170 @@
+/* ==========================================================================
+   UI Pack 02 — Dark Fantasy RPG (theme.css)
+   Obsidian stone, antique gilded bronze, crimson health, arcane sapphire,
+   double-bevel borders, parchment highlights, classic serif titles.
+   ========================================================================== */
+
+:root {
+  --ui-bg: #0e0b0a;
+  --ui-bg-accent: #1d1612;
+  --ui-surface: linear-gradient(180deg, rgba(30, 23, 19, 0.96) 0%, rgba(16, 12, 10, 0.98) 100%);
+  --ui-surface-alt: #241b16;
+  --ui-surface-raised: #2d221c;
+  --ui-surface-sunken: #0a0807;
+  --ui-backdrop: rgba(5, 3, 2, 0.84);
+
+  --ui-text: #f3ead8;
+  --ui-text-muted: #b8a58a;
+  --ui-text-dim: #7c6b56;
+  --ui-text-on-accent: #1b1206;
+
+  --ui-primary: #d8a648;
+  --ui-primary-hover: #efc164;
+  --ui-primary-soft: rgba(216, 166, 72, 0.16);
+  --ui-secondary: #3878e0;
+  --ui-secondary-soft: rgba(56, 120, 224, 0.18);
+  --ui-accent: #f0c96e;
+
+  --ui-success: #5cb86b;
+  --ui-warning: #e09f3e;
+  --ui-danger: #c82838;
+  --ui-info: #4b8bf0;
+
+  --ui-hp: #8f1622;
+  --ui-hp-2: #d63242;
+  --ui-shield: #9a9da3;
+  --ui-shield-2: #d6d9e0;
+  --ui-mana: #1f4f9e;
+  --ui-mana-2: #4f92f7;
+  --ui-xp: #a6761f;
+  --ui-xp-2: #f0c96e;
+
+  --ui-rarity-common: #8a8175;
+  --ui-rarity-rare: #4b8bf0;
+  --ui-rarity-epic: #a65ee6;
+  --ui-rarity-legendary: #f0c96e;
+
+  --ui-border: rgba(216, 166, 72, 0.38);
+  --ui-border-strong: rgba(216, 166, 72, 0.72);
+  --ui-border-width: 1px;
+  --ui-radius: 4px;
+  --ui-radius-sm: 3px;
+  --ui-radius-lg: 6px;
+  --ui-radius-pill: 4px;
+  --ui-shadow: 0 14px 34px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 225, 160, 0.16);
+  --ui-shadow-sm: 0 6px 14px rgba(0, 0, 0, 0.55);
+  --ui-glow: 0 0 16px rgba(216, 166, 72, 0.24);
+  --ui-focus-ring: 0 0 0 2px #f0c96e, 0 0 14px rgba(240, 201, 110, 0.4);
+
+  --ui-font-display: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --ui-font-body: 'Georgia', 'Palatino Linotype', 'Segoe UI', serif;
+  --ui-font-mono: 'Cascadia Code', 'Consolas', monospace;
+  --ui-letter-spacing-display: 0.06em;
+}
+
+body {
+  background-color: var(--ui-bg);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(216, 166, 72, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 12% 85%, rgba(200, 40, 56, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(56, 120, 224, 0.08) 0%, transparent 40%);
+}
+
+/* Double-bevel gilded stone panels */
+.ui-panel,
+.ui-window,
+.ui-modal,
+.ui-dialogue,
+.ui-hud-bar {
+  background: var(--ui-surface);
+  border: 2px solid #8a6930;
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 201, 110, 0.35),
+    inset 0 0 28px rgba(0, 0, 0, 0.55),
+    0 16px 38px rgba(0, 0, 0, 0.72);
+}
+
+.ui-window-header {
+  background: linear-gradient(180deg, #332419 0%, #1d140f 100%);
+  border-bottom: 2px solid #8a6930;
+  color: var(--ui-accent);
+  text-transform: uppercase;
+  font-size: 0.92rem;
+  box-shadow: inset 0 -1px 0 rgba(240, 201, 110, 0.25);
+}
+
+.ui-btn {
+  text-transform: uppercase;
+  font-size: 0.84rem;
+  border: 1px solid #9c7634;
+  background: linear-gradient(180deg, #36281e 0%, #1c140f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 150, 0.24), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.ui-btn-primary {
+  background: linear-gradient(180deg, #e7bc61 0%, #b5802b 100%);
+  border-color: #f6d98c;
+  color: #1a1004;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.ui-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f6d27a 0%, #c99238 100%);
+}
+
+.ui-btn-danger {
+  background: linear-gradient(180deg, #d13847 0%, #861722 100%);
+  border-color: #f06e7a;
+}
+
+.ui-btn-success {
+  background: linear-gradient(180deg, #63bd70 0%, #34703e 100%);
+  border-color: #9be0a5;
+  color: #f7fff8;
+}
+
+.ui-bar-track {
+  height: 15px;
+  border: 1px solid #8a6930;
+  background: #080504;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.ui-slot {
+  background: radial-gradient(circle at 50% 35%, #2b2019 0%, #100b08 100%);
+  border: 2px solid #594426;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.72);
+}
+
+.ui-slot.is-selected {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 1px var(--ui-accent), inset 0 0 18px rgba(240, 201, 110, 0.28);
+}
+
+.ui-dialogue-portrait {
+  border: 2px solid #b58939;
+  background: radial-gradient(circle, #352619 0%, #0d0906 100%);
+  color: var(--ui-accent);
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.7), 0 0 12px rgba(216, 166, 72, 0.2);
+}
+
+.ui-dialogue-name {
+  font-size: 1rem;
+  border-bottom: 1px solid rgba(216, 166, 72, 0.3);
+  padding-bottom: 4px;
+}
+
+.ui-table th {
+  color: var(--ui-accent);
+  border-bottom: 2px solid #785b29;
+  background: #140f0c;
+}
+
+.ui-toast {
+  background: #1c1511;
+  border-color: #8a6930;
+}
+
+.ui-badge-primary {
+  color: var(--ui-accent);
+}
